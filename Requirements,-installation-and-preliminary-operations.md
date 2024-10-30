@@ -1,5 +1,5 @@
 - [Start the Docker container](#start-the-docker-container)
-- [Set up the smart contract](#set-up-the-smart-contract)
+- [Set up the blockchain](#set-up-the-blockchain)
 
 All the following steps have been tested with a machine equipped with a Linux (Ubuntu) operating system distribution. If you use another OS and face some issues, please do not hesitate to contact [edoardo.marangone@uniroma1.it](mailto:edoardo.marangone@uniroma1.it) for help. 
 
@@ -55,7 +55,7 @@ To run the same first instance of a previously created container again, run `doc
 `docker attach martsia_ethereum_container`. To run _other_ independent instances of the same container, run `docker exec -it martsia_ethereum_container bash`. 
 Running other instances (from the second on) of the same container with `docker start` and `docker attach` would not make them independent, with the undesirable effect that every command in one instance would also be applied in the other instances. Using `docker exec`, instead, you can open as many independent containers as you like.
 
-## Set up the smart contract
+## Set up the blockchain
 ### Download and launch Ganache
 [Download Ganache](https://archive.trufflesuite.com/ganache/) in a directory of your choice (from now on, `$GANACHE_DIR`). The downloaded file is an app-image executable (e.g., `ganache-2.7.1-linux-x86_64.AppImage`; we will refer to it as `$GANACHE_FILE`). Open a new _simple_ terminal (no need to be in a container here!) and run the following: 
 ```terminal
@@ -67,7 +67,6 @@ edo@ubuntu-home:/GANACHE_DIR#:~$ ./$GANACHE_FILE
 ```
 A new Ganache instance should be running now. 
 
-### Deploy the smart contract locally on Ganache
 Now click 'NEW WORKSPACE' and choose a name of your choice.
 
 For this tutorial, you can initiate Ganache in two ways:
@@ -79,12 +78,6 @@ For this tutorial, you can initiate Ganache in two ways:
 Finally click on 'START' in the top right-hand corner to launch Ganache. Keep the Ganache console and its GUI open for the upcoming steps.
 
 The following commands should work without any issues, but if you encounter some IP address or PORT problems, copy the IP of the RPC SERVER, the PORT NUMBER and the NETWORK ID variables (you can see them in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545` for the RCP SERVER, `7545` for the PORT NUMBER and `5777` for the NETWORK ID) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/MARTSIA-Demo-KoB/blockchain/truffle-config.js` file (lines 93, 94, 95).
-
-At this stage, the smart contract can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `MARTSIA-Demo-KoB/sh_files` folder, run 
-```terminal
-edo@docker-container:/MARTSIA-Demo-KoB/sh_files#:~$ sh deployment.sh
-```
-and wait for the deployment of the contract on-chain.
 
 ## All set!
 Congratulations! You have just finished setting up the preliminary operations. Feel free to take a well-deserved moment of pride! Then, read next:
