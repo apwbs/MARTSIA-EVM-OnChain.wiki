@@ -180,8 +180,8 @@ The process instance identifier will be automatically added to the `MARTSIA-EVM-
 
 To initialize the Authorities, move to `MARTSIA-EVM-OnChain/sh_files` from a regular console (not inside the container) and execute the following command:
 
-```sh
-edo@ubuntu-home/MARTSIA-EVM-TLS/sh_files:~$ bash authorities.sh
+```terminal
+edo@ubuntu-home/MARTSIA-EVM-OnChain/sh_files:~$ bash authorities.sh
 ```
 
 This script will start "n" consoles, depending on how many Authorities there are. At the end of this operation, all the Authorities will be initialized and ready to answer requests for partial decryption keys from the actors.
