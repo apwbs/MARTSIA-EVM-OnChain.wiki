@@ -1,5 +1,5 @@
 - [Set the environment](#set-the-environment)
-- [Initialize the MARTSIA-EVM-OnChain application](#initialize-the-martsia-application)
+- [Initialize the MARTSIA-EVM-OnChain application](#initialize-the-martsia-evm-onchain-application)
 - [Document encryption](#document-encryption)
 - [Access to data](#access-to-data)
 
