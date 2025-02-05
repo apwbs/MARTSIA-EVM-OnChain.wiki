@@ -129,7 +129,7 @@ If you encounter a permission error, re-run
 ```terminal
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
-or create a docker group to solve the problem once and for all following [this docker documentation](https://docs.docker.com/engine/install/linux-postinstall/).
+or create a Docker group to solve the problem once and for all following [this Docker documentation](https://docs.docker.com/engine/install/linux-postinstall/).
 
 **NOTE**: If you closed Ganache, you also need to restart it and keep the Ganache console and its GUI open. Within a default terminal, navigate to the Ganache folder and run
 ```terminal
@@ -137,7 +137,7 @@ edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
 where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-EVM-OnChain/wiki/Requirements,-installation-and-preliminary-operations#download-and-launch-ganache) and open the [previously created workspace](https://github.com/apwbs/MARTSIA-EVM-OnChain/wiki/Requirements,-installation-and-preliminary-operations#download-and-launch-ganache).
 
-Then, run a new docker instance with
+Then, run a new Docker instance with
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
@@ -154,7 +154,7 @@ You can find the following set of default roles in `MARTSIA-EVM-OnChain/json_fil
 ```
 If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
 
-To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the docker container, run the following command from the `MARTSIA-EVM-OnChain/sh_files` folder
+To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the Docker container, run the following command from the `MARTSIA-EVM-OnChain/sh_files` folder
 
 ```terminal
 edo@docker-container:/MARTSIA-EVM-OnChain/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
@@ -196,7 +196,7 @@ You should leave the consoles in IDLE.
 
 ### Method 2: Single Console
 
-Alternatively, you can start all Authorities within a single console using Docker:
+Alternatively, you can start all Authorities within a single console:
 
 1. Open a new Docker instance:
    ```terminal
@@ -211,7 +211,7 @@ Alternatively, you can start all Authorities within a single console using Docke
    edo@docker-container:/MARTSIA-EVM-OnChain/sh_files#:~$ sh authorities_Single_Console.sh
    ```
 
-This method keeps all Authority processes within a single console instead of opening multiple terminal instances. Also in this case, you should leave the consoles in IDLE.
+This method keeps all Authority processes within a single console instead of opening multiple terminal instances. Also in this case, you should leave the console in IDLE.
 
 ## Document encryption
 The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-EVM-OnChain/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
@@ -229,7 +229,7 @@ A set of default policies to access the items is saved in the `MARTSIA-EVM-OnCha
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in [this paper](https://arxiv.org/abs/2303.17977). We shall refer to the policy file as `$POLICIES_FILE`.
 
 
-To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a docker instance within `MARTSIA-EVM-OnChain/sh_files`
+To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `MARTSIA-EVM-OnChain/sh_files`
 ```terminal
 edo@docker-container:/MARTSIA-EVM-OnChain/sh_files#:~$ sh encrypt.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
@@ -262,7 +262,7 @@ It is absolutely incomprehensible, isn't it?
 ## Access to data
 This last step can be seen as two separated phases. First, the Reader asks each Authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the Reader merges all the partial keys to create the final decryption key, enabling access to the documents. To simplify these steps we merged them together in a single command.
 
- To read the decrypted data, if needed, open a new docker instance with 
+ To read the decrypted data, if needed, open a new Docker instance with 
 ```terminal
 edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
 ```
