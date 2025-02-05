@@ -32,9 +32,9 @@ edo@ubuntu-home:~$ docker pull apwbs/martsia:martsia_ethereum
 
 Clone this repo on your computer with 
 ```terminal
-edo@ubuntu-home:~$ git clone https://github.com/IReallyLikeYourPants/MARTSIA-Demo-KoB.git
+edo@ubuntu-home:~$ git clone https://github.com/apwbs/MARTSIA-EVM-OnChain.git
 ```
-In the following, we will refer to the **absolute path** of the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `MARTSIA-Demo-KoB` inside `$PATH_TO_REPO_FOLDER`.
+In the following, we will refer to the **absolute path** of the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `MARTSIA-EVM-OnChain` inside `$PATH_TO_REPO_FOLDER`.
 After that, start one or more containers from the image previously downloaded. To do this, run 
 ```terminal
 edo@ubuntu-home:~$ docker images
@@ -42,13 +42,13 @@ edo@ubuntu-home:~$ docker images
 and copy the 'IMAGE ID' of the martsia_ethereum image created at the previous step (e.g., `5927c8edcaf6`; we will refer to it as `$IMAGE_ID`). Then, 
 run 
 ```terminal
-edo@ubuntu-home:~$ docker run -it --name martsia_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/MARTSIA-Demo-KoB/:/MARTSIA-Demo-KoB $IMAGE_ID
+edo@ubuntu-home:~$ docker run -it --name martsia_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/MARTSIA-EVM-OnChain/:/MARTSIA-EVM-OnChain $IMAGE_ID
 ```
 to create a container starting from that image. At this stage, you should see a prompt in your terminal logged as `root` in the container instance.
 
-Move to `MARTSIA-Demo-KoB` from within your container instance, as from now on that is the environment from which we operate:
+Move to `MARTSIA-EVM-OnChain` from within your container instance, as from now on that is the environment from which we operate:
 ```terminal
-edo@docker-container: cd MARTSIA-Demo-KoB
+edo@docker-container: cd MARTSIA-EVM-OnChain
 ```
 #### A note about containers
 To run the same first instance of a previously created container again, run `docker start martsia_ethereum_container`, then run 
@@ -77,9 +77,9 @@ For this tutorial, you can initiate Ganache in two ways:
 
 Finally click on 'START' in the top right-hand corner to launch Ganache. Keep the Ganache console and its GUI open for the upcoming steps.
 
-The following commands should work without any issues, but if you encounter some IP address or PORT problems, copy the IP of the RPC SERVER, the PORT NUMBER and the NETWORK ID variables (you can see them in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545` for the RCP SERVER, `7545` for the PORT NUMBER and `5777` for the NETWORK ID) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/MARTSIA-Demo-KoB/blockchain/truffle-config.js` file (lines 93, 94, 95).
+The following commands should work without any issues, but if you encounter some IP address or PORT problems, copy the IP of the RPC SERVER, the PORT NUMBER and the NETWORK ID variables (you can see them in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545` for the RCP SERVER, `7545` for the PORT NUMBER and `5777` for the NETWORK ID) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/MARTSIA-EVM-OnChain/blockchain/truffle-config.js` file (lines 93, 94, 95).
 
 ## All set!
 Congratulations! You have just finished setting up the preliminary operations. Feel free to take a well-deserved moment of pride! Then, read next:
-[Run MARTSIA locally](https://github.com/apwbs/MARTSIA-Demo-KoB/wiki/Run-MARTSIA-locally).
+[Run MARTSIA locally](https://github.com/apwbs/MARTSIA-EVM-OnChain/wiki/Run-MARTSIA-locally).
 
