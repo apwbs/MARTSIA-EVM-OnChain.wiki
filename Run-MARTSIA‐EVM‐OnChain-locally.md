@@ -103,7 +103,7 @@ If you choose the [simplified start-up](https://github.com/apwbs/MARTSIA-EVM-OnC
 
 On the other hand, if you choose the [standard start-up](https://github.com/apwbs/MARTSIA-EVM-OnChain/wiki/Requirements,-installation-and-preliminary-operations#download-and-launch-ganache), you need to modify the file and provide for each role a configuration address/key pair from Ganache. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 
-Here, if you want, you can customize the system, for example change the number of authorities or the actors.
+Here, if you want, you can customize the system, for example change the number of Authorities or the actors.
 
 To conclude, move to the `MARTSIA-EVM-OnChain/sh_files` within your container and run
 ```terminal
@@ -166,7 +166,7 @@ For example, we initialize MARTSIA using the `roles.json` file in the `MARTSIA-E
 edo@docker-container:/MARTSIA-EVM-OnChain/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
 ```
 
-This command stores on chain the necessary metadata about all the readers, including their attributes and blockchain account addresses.
+This command stores on chain the necessary metadata about all the Readers, including their attributes and blockchain account addresses.
 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following
 ```
@@ -174,20 +174,45 @@ process instance id: 14925635490112570688
 ```
 The process instance identifier will be automatically added to the `MARTSIA-EVM-OnChain/src/.env` file.
 
-## Authorities initialization
-To initialize the authorities, move to `MARTSIA-EVM-OnChain/sh_files` from a regular console (not inside the container), and execute the following command
-```terminal
-edo@ubuntu-home/MARTSIA-EVM-OnChain/sh_files:~$ bash authorities.sh
+## Initializing Authorities
+
+### Method 1: Multiple Consoles
+
+To initialize the Authorities, move to `MARTSIA-EVM-OnChain/sh_files` from a regular console (not inside the container) and execute the following command:
+
+```sh
+bash authorities.sh
 ```
 
-This script will start "n" consoles, depending on how many authorities there are. At the end of this operation, all the authorities will be initialized and ready to answer for request partial decryption keys from the actors.
+This script will start "n" consoles, depending on how many Authorities there are. At the end of this operation, all the Authorities will be initialized and ready to answer requests for partial decryption keys from the actors.
 
-You should see the authority servers up and running, listening for partial decryption keys requests like this:
+You should see the Authority servers up and running, listening for partial decryption key requests like this:
+
 ```
 ✅ Authority script completed
 Waiting for new blocks: Retrying every 1 second... Authority X
 ```
+
 You should leave the consoles in IDLE.
+
+### Method 2: Single Console
+
+Alternatively, you can start all Authorities within a single console using Docker:
+
+1. Open a new Docker instance:
+   ```sh
+   docker exec -it martsia_ethereum_container bash
+   ```
+2. Change directory:
+   ```sh
+   cd /MARTSIA-EVM-OnChain/sh_files
+   ```
+3. Run the alternative script:
+   ```sh
+   sh authorities_Single_Console.sh
+   ```
+
+This method keeps all Authority processes within a single console instead of opening multiple terminal instances. Also in this case, you should leave the consoles in IDLE.
 
 ## Document encryption
 The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-EVM-OnChain/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
@@ -236,7 +261,7 @@ It is absolutely incomprehensible, isn't it?
 
 
 ## Access to data
-This last step can be seen as two separated phases. First, the reader asks each authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the reader merges all the partial keys to create the final decryption key, enabling access to the documents. To simplify these steps we merged them together in a single command.
+This last step can be seen as two separated phases. First, the Reader asks each Authority for the portion of the final decryption key (partial decryption key) that they are responsible for generating. In the second phase, the Reader merges all the partial keys to create the final decryption key, enabling access to the documents. To simplify these steps we merged them together in a single command.
 
  To read the decrypted data, if needed, open a new docker instance with 
 ```terminal
@@ -247,7 +272,7 @@ Move to `MARTSIA-EVM-OnChain/sh_files` and run
 ```terminal
 edo@docker-container:/MARTSIA-EVM-OnChain/sh_files#:~$ sh decrypt.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
-`$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified either with the numeric identifier itself or directly as the string "last_message_id". The `$SLICE_ID` instead can be provided again as numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the reader who is performing the action.
+`$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified either with the numeric identifier itself or directly as the string "last_message_id". The `$SLICE_ID` instead can be provided again as numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the Reader who is performing the action.
 
 For example 
 ```terminal
