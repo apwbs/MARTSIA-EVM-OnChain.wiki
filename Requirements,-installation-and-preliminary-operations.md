@@ -81,5 +81,5 @@ The following commands should work without any issues, but if you encounter some
 
 ## All set!
 Congratulations! You have just finished setting up the preliminary operations. Feel free to take a well-deserved moment of pride! Then, read next:
-[Run MARTSIA-EVM-OnChain locally](https://github.com/apwbs/MARTSIA-EVM-OnChain/wiki/Run-MARTSIA-EVM-OnChain-locally).
+[Run MARTSIA-EVM-OnChain locally](https://github.com/apwbs/MARTSIA-EVM-OnChain/wiki/Run-MARTSIA‐EVM‐OnChain-locally).
 
