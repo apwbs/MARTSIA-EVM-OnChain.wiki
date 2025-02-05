@@ -1,5 +1,5 @@
 - [Set the environment](#set-the-environment)
-- [Initialize the MARTSIA application](#initialize-the-martsia-application)
+- [Initialize the MARTSIA-EVM-OnChain application](#initialize-the-martsia-application)
 - [Document encryption](#document-encryption)
 - [Access to data](#access-to-data)
 
@@ -118,7 +118,7 @@ If you ever wish to reset all the auxiliary relational tables to start from scra
 edo@docker-container:/MARTSIA-EVM-OnChain/sh_files#:~$ sh reset_db.sh
 ```
 
-## Initialize the MARTSIA application
+## Initialize the MARTSIA-EVM-OnChain application
 
 Every time you wish to play with MARTSIA, a terminal with the container instance up and running is necessary.
 If you do not have any opened container, neither IPFS, execute this command and **perform the actions above**:
