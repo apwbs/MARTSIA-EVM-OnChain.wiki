@@ -181,7 +181,7 @@ The process instance identifier will be automatically added to the `MARTSIA-EVM-
 To initialize the Authorities, move to `MARTSIA-EVM-OnChain/sh_files` from a regular console (not inside the container) and execute the following command:
 
 ```sh
-bash authorities.sh
+http://edo@ubuntu-home/MARTSIA-EVM-TLS/sh_files:~$ bash authorities.sh
 ```
 
 This script will start "n" consoles, depending on how many Authorities there are. At the end of this operation, all the Authorities will be initialized and ready to answer requests for partial decryption keys from the actors.
@@ -192,7 +192,6 @@ You should see the Authority servers up and running, listening for partial decry
 ✅ Authority script completed
 Waiting for new blocks: Retrying every 1 second... Authority X
 ```
-
 You should leave the consoles in IDLE.
 
 ### Method 2: Single Console
@@ -222,7 +221,7 @@ A set of default policies to access the items is saved in the `MARTSIA-EVM-OnCha
 {
     "export_document_slice1.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1 or (CARRIER@AUTH2 and INTERNATIONAL@AUTH3)))",
     "export_document_slice2.pdf": "(CUSTOMS@AUTH1 or (SUPPLIER@AUTH4 and INTERNATIONAL@AUTH2))",
-    "export_document_slice3.pdf": "((SUPPLIER@AUTH4 and SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1)",
+    "export_document_slice3.pdf": "((SUPPLIER@2+ and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1)",
     "export_document_slice4.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1))"
 }
 
