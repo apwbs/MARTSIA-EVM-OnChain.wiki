@@ -199,15 +199,15 @@ You should leave the consoles in IDLE.
 Alternatively, you can start all Authorities within a single console using Docker:
 
 1. Open a new Docker instance:
-   ```sh
+   ```terminal
    edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
    ```
 2. Change directory:
-   ```sh
+   ```terminal
    edo@docker-container:#:~$ cd /MARTSIA-EVM-OnChain/sh_files
    ```
 3. Run the alternative script:
-   ```sh
+   ```terminal
    edo@docker-container:/MARTSIA-EVM-OnChain/sh_files#:~$ sh authorities_Single_Console.sh
    ```
 
