@@ -181,7 +181,7 @@ The process instance identifier will be automatically added to the `MARTSIA-EVM-
 To initialize the Authorities, move to `MARTSIA-EVM-OnChain/sh_files` from a regular console (not inside the container) and execute the following command:
 
 ```sh
-http://edo@ubuntu-home/MARTSIA-EVM-TLS/sh_files:~$ bash authorities.sh
+edo@ubuntu-home/MARTSIA-EVM-TLS/sh_files:~$ bash authorities.sh
 ```
 
 This script will start "n" consoles, depending on how many Authorities there are. At the end of this operation, all the Authorities will be initialized and ready to answer requests for partial decryption keys from the actors.
@@ -200,15 +200,15 @@ Alternatively, you can start all Authorities within a single console using Docke
 
 1. Open a new Docker instance:
    ```sh
-   docker exec -it martsia_ethereum_container bash
+   edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
    ```
 2. Change directory:
    ```sh
-   cd /MARTSIA-EVM-OnChain/sh_files
+   edo@docker-container:#:~$ cd /MARTSIA-EVM-OnChain/sh_files
    ```
 3. Run the alternative script:
    ```sh
-   sh authorities_Single_Console.sh
+   edo@docker-container:/MARTSIA-EVM-OnChain/sh_files#:~$ sh authorities_Single_Console.sh
    ```
 
 This method keeps all Authority processes within a single console instead of opening multiple terminal instances. Also in this case, you should leave the consoles in IDLE.
