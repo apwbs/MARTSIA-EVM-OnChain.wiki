@@ -166,7 +166,7 @@ For example, we initialize MARTSIA using the `roles.json` file in the `MARTSIA-E
 edo@docker-container:/MARTSIA-EVM-OnChain/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
 ```
 
-This command stores on chain the necessary metadata about all the Readers, including their attributes and blockchain account addresses.
+This command stores on chain the necessary metadata about all the Readers, including their attributes and blockchain addresses.
 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following
 ```
